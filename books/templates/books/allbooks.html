@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+
+{% block title %}Books{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">All Books</h1>
+
+{% for book in books %}
+<div class="bg-white rounded p-4 mb-3 shadow">
+  <a href="{% url 'book' book.pk %}" 
+     class="text-lg font-semibold text-blue-600 hover:underline">
+    {{ book.title }}
+  </a>
+  <p class="text-sm text-gray-500">{{ book.created_at }}</p>
+</div>
+{% endfor %}
+{% endblock %}

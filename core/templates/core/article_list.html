@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+
+{% block title %}Articles{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">All Articles</h1>
+
+{% for article in articles %}
+<div class="bg-white rounded p-4 mb-3 shadow">
+  <a href="{% url 'article-detail' article.pk %}" 
+     class="text-lg font-semibold text-blue-600 hover:underline">
+    {{ article.title }}
+  </a>
+  <p class="text-sm text-gray-500">{{ article.created_at }}</p>
+</div>
+{% endfor %}
+{% endblock %}

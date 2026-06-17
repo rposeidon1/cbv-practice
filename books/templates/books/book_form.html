@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+
+{% block title %}Create Book{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded p-6 shadow">
+  <h1 class="text-2xl font-bold mb-4">
+    {% if object %}Update Book{% else %}Create Book{% endif %}
+  </h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Title</label>
+      {{ form.title }}
+    </div>
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Author</label>
+      {{ form.author }}
+    </div>
+     <div class="mb-4">
+      <label class="block font-medium mb-1">Finished?</label>
+      {{ form.finished }}
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+      Save Book
+    </button>
+  </form>
+</div>
+{% endblock %}
